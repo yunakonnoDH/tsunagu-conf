@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#5bc3d6">
+  <title>つなぐカンファ | 多職種連携チャット</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== 入室画面 ===== -->
+  <section id="login" class="login">
+    <div class="login-card">
+      <div class="logo-ring"></div>
+      <h1 class="logo">つなぐカンファ</h1>
+      <p class="lead">医師・歯科・看護・薬剤・栄養・介護が<br>ひとりの患者さんを囲んで話せる場所</p>
+
+      <label class="field">
+        <span>お名前（ニックネーム可）</span>
+        <input type="text" id="uname" maxlength="20" placeholder="お名前を入力">
+      </label>
+
+      <label class="field">
+        <span>職種</span>
+        <select id="role">
+          <option value="dr">医師</option>
+          <option value="dds">歯科医師</option>
+          <option value="dh" selected>歯科衛生士</option>
+          <option value="ns">看護師</option>
+          <option value="ph">薬剤師</option>
+          <option value="rd">管理栄養士</option>
+          <option value="st">言語聴覚士</option>
+          <option value="cm">ケアマネジャー</option>
+        </select>
+      </label>
+
+      <button id="enter" class="btn-primary">入室する</button>
+      <p class="mode-note" id="modeNote"></p>
+    </div>
+  </section>
+
+  <!-- ===== チャット画面 ===== -->
+  <section id="app" class="app hidden">
+    <div class="window">
+
+      <!-- 上部バー -->
+      <header class="topbar">
+        <button id="menu" class="menu">‹&nbsp;&nbsp;MENU</button>
+        <div class="logo-ring small" title="つなぐカンファ"></div>
+        <button id="searchBtn" class="icon-btn" title="症例を検索">
+          <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="columns">
+
+        <!-- 左：プロフィール＆メニュー -->
+        <aside class="profile">
+          <div class="me-avatar" id="meAvatar"></div>
+          <div class="me-text">
+            <p class="me-name" id="meName"></p>
+            <p class="me-role" id="meRole"></p>
+          </div>
+
+          <nav class="nav">
+            <a class="active"><i class="dot-ic" style="color:#e0567a">■</i>メッセージ</a>
+            <a id="logout"><i class="dot-ic" style="color:#8a5cd6">●</i>退室する</a>
+          </nav>
+
+          <p class="privacy">氏名・生年月日・住所など個人が特定できる情報は書かないでください。症例は記号で呼びます。</p>
+        </aside>
+
+        <!-- 中央：症例リスト -->
+        <section class="list">
+          <div class="search">
+            <svg viewBox="0 0 24 24" width="14" height="14"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="text" id="roomSearch" placeholder="症例を検索">
+          </div>
+          <ul id="roomList"></ul>
+        </section>
+
+        <!-- 右：トーク -->
+        <main class="talk">
+          <header class="talk-head">
+            <button id="back" class="back" title="症例リストへ戻る">‹</button>
+            <div class="talk-title">
+              <h2 id="roomTitle"></h2>
+              <p id="roomDesc"></p>
+            </div>
+            <select id="filter" class="filter" title="職種で絞り込み">
+              <option value="all">全職種</option>
+            </select>
+          </header>
+
+          <!-- メッセージ表示領域（はみ出したらスクロール） -->
+          <div id="output" class="output"></div>
+
+          <!-- 入力欄 -->
+          <div class="composer">
+            <div class="tags" id="tags">
+              <button class="tag active" data-tag="report">報告</button>
+              <button class="tag" data-tag="consult">相談</button>
+              <button class="tag" data-tag="request">依頼</button>
+              <button class="tag" data-tag="urgent">至急</button>
+            </div>
+            <div class="input-row">
+              <textarea id="text" rows="1" placeholder="返信を入力…"></textarea>
+              <button id="send" class="btn-send" title="送信（Enter）">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 11.5 20 4l-6.5 17-2.6-7.3z" fill="#fff"/></svg>
+              </button>
+            </div>
+            <p id="warn" class="warn"></p>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- jQuery（授業と同じくCDNから読み込み） -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
